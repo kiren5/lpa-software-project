@@ -58,6 +58,7 @@
     <div class="main">
         <h1>Add New Product</h1>
         <p class="subtitle">Add a new item to LPA's stock inventory</p>
+        {% if error %}<p style="color:#ef4444; margin-bottom:15px;">{{ error }}</p>{% endif %}
 
         <form class="edit-form" method="POST">
             <label>Product Name</label>

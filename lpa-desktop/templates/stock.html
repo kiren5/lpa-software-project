@@ -46,8 +46,13 @@
                         <span class="badge badge-ok">In Stock</span>
                         {% endif %}
                     </td>
-                    <td><a href="/stock/edit/{{ item.id }}"><button class="action-btn">Edit</button></a></td>
-                </tr>
+<td>
+    <a href="/stock/edit/{{ item.id }}"><button class="action-btn">Edit</button></a>
+    <form method="POST" action="/stock/delete/{{ item.id }}" style="display:inline;" onsubmit="return confirm('Delete this product?');">
+        <button class="action-btn" style="background-color:#ef4444;" type="submit">Delete</button>
+    </form>
+</td>                
+</tr>
                 {% endfor %}
             </tbody>
         </table>

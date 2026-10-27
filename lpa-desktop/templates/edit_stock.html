@@ -58,6 +58,7 @@
     <div class="main">
         <h1>Edit Stock Item</h1>
         <p class="subtitle">Update quantity and price for {{ item.name }}</p>
+        {% if error %}<p style="color:#ef4444; margin-bottom:15px;">{{ error }}</p>{% endif %}
 
         <form class="edit-form" method="POST">
             <label>Product Name</label>
