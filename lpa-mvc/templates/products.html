@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Products{% endblock %}
+{% block content %}
+<h2>Product list</h2>
+<table>
+    <tr><th>ID</th><th>Name</th><th>Price</th><th>Stock</th></tr>
+    {% for p in products %}
+    <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.name }}</td>
+        <td>${{ "%.2f"|format(p.price) }}</td>
+        <td>{{ p.stock }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h2>Add a product</h2>
+<form method="POST" action="/products">
+    <p><label>Name <input type="text" name="name" required></label></p>
+    <p><label>Price <input type="number" name="price" step="0.01" min="0" required></label></p>
+    <p><label>Stock <input type="number" name="stock" min="0" required></label></p>
+    <button type="submit">Add product</button>
+</form>
+{% endblock %}
